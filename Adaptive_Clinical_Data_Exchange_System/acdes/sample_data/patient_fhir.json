@@ -1,0 +1,4 @@
+{"resourceType":"Bundle","type":"collection","entry":[
+ {"resource":{"resourceType":"Patient","id":"P004","name":[{"family":"Khan","given":["Ayesha"]}],"birthDate":"2001-07-15","gender":"female"}},
+ {"resource":{"resourceType":"Observation","status":"final","code":{"coding":[{"code":"8867-4","display":"Heart rate"}]},
+  "effectiveDateTime":"2026-01-12","valueQuantity":{"value":80,"unit":"bpm"}}}]}

@@ -1,0 +1,3 @@
+{"patient_id":"P001","name":"Jane Doe","dob":"1990-05-20","gender":"female",
+ "observations":[{"code":"8867-4","name":"Heart rate","value":"72","unit":"bpm","date":"2026-01-10"},
+                 {"code":"8480-6","name":"Systolic BP","value":"120","unit":"mmHg","date":"2026-01-10"}]}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adaptive Clinical Data Exchange System</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 16px;color:#222}
+  h1{color:#0b5ed7} code,pre{background:#f3f4f6;padding:2px 6px;border-radius:4px}
+  pre{padding:12px;overflow:auto} table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Adaptive Clinical Data Exchange System</h1>
+<p>The server is running. Send clinical data in <b>JSON, FHIR, HL7 v2 or CSV</b>; the system detects the format,
+converts it to a standard record, and shares it with other facilities only with patient consent.</p>
+<h3>API endpoints</h3>
+<table>
+<tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr>
+<tr><td>POST</td><td>/api/facilities</td><td>X-Admin-Key</td><td>Register a facility, get API key</td></tr>
+<tr><td>POST</td><td>/api/records</td><td>X-API-Key</td><td>Upload record (format auto-detected)</td></tr>
+<tr><td>GET</td><td>/api/records/&lt;id&gt;?format=fhir|hl7|csv|json</td><td>X-API-Key</td><td>Fetch record in chosen format</td></tr>
+<tr><td>POST</td><td>/api/consent</td><td>X-API-Key</td><td>Grant/revoke access for another facility</td></tr>
+<tr><td>GET</td><td>/api/audit</td><td>X-Admin-Key</td><td>View audit trail</td></tr>
+</table>
+<h3>Quick try</h3>
+<pre>curl -X POST localhost:5000/api/facilities -H "X-Admin-Key: admin-secret-key" \
+  -H "Content-Type: application/json" -d '{"name":"City Hospital"}'</pre>
+<p>See <code>README.md</code> or run <code>python demo.py</code> for a full walkthrough.</p>
+</body>
+</html>
